@@ -1,4 +1,4 @@
-import {json,sign,limited,setupProblem} from "../../lib/util.js";
+import {json,sign,limited,setupProblem,signingKey} from "../../lib/util.js";
 import {getCodes} from "../../lib/store.js";
 export async function onRequestPost({request,env}){
  const bad=setupProblem(env);if(bad)return json({error:"The site isn't set up yet."},503);
@@ -9,6 +9,6 @@ export async function onRequestPost({request,env}){
  const codes=await getCodes(env);
  const id=Object.keys(codes).find(k=>codes[k].code===code);
  if(!id)return json({error:"That code doesn't match."},403);
- const token=await sign(env.SESSION_SECRET,{t:"unlock",c:id,exp:Math.floor(Date.now()/1000)+365*86400});
+ const token=await sign(await signingKey(env),{t:"unlock",c:id,exp:Math.floor(Date.now()/1000)+365*86400});
  return json({token});
 }
