@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maths practice: Class 9 to Engineering</title>
+<meta name="claude:search" content="A maths practice site that climbs from Class 9 linear equations to first-semester engineering matrices. Students take a multiple-choice test, see what went wrong on each answer with a short written lesson and worked example, and get homework for their weak skills. Bright blue header, big answer buttons, skill bars and saved progress, like a self-check quiz or practice workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1330);--ink:light-dark(#141a33,#eef1ff);--soft:light-dark(#5b6280,#aab2d6);--blue:#2747d0;--band:light-dark(#2747d0,#16245e);--panel:light-dark(#f1f4ff,#151d45);--line:light-dark(#d6ddf7,#2a3570);--hit:light-dark(#1d6b3a,#7ee0a1);--miss:#ff5a3c;--missbg:light-dark(#fff0ec,#3a1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--band);color:#fff}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:700}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{max-width:62ch;color:#dfe5ff}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;font-size:14px;color:#dfe5ff}
+.chip.on{background:#fff;color:#2747d0;font-weight:600;border-color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.stat b{display:block;font-size:clamp(26px,4vw,38px);line-height:1}
+.stat span{font-size:14px;color:#dfe5ff}
+button,.btn{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--blue);background:var(--blue);color:#fff;padding:10px 18px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--miss);outline-offset:2px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:16px 0 28px}
+.set{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.set p{color:var(--soft);font-size:15px;flex:1}
+.skills{display:grid;gap:10px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.bar{grid-column:1/-1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+.bar i.low{background:var(--miss)}
+.tag{font-size:13px;color:var(--soft)}
+.sk button{min-height:36px;padding:4px 12px;font-size:14px}
+#quiz .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.prog{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.qtext{font-size:clamp(19px,2.6vw,24px);line-height:1.5;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{background:var(--panel);color:var(--ink);border:2px solid var(--line);justify-content:flex-start;text-align:left;font-weight:400;min-height:60px;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--hit);box-shadow:inset 0 0 0 2px var(--hit)}
+.opt.wrong{border-color:var(--miss);background:var(--missbg)}
+.fb{margin-top:18px;border-radius:16px;padding:18px;border:2px solid var(--line)}
+.fb.bad{border-color:var(--miss);background:var(--missbg)}
+.fb .head{font-weight:700;font-size:18px;margin-bottom:6px}
+.fb.good .head{color:var(--hit)}.fb.bad .head{color:var(--miss)}
+.lesson{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:12px 16px;margin:12px 0 0}
+.lesson .lh{font-weight:700;margin-bottom:4px}
+.lesson p{margin:6px 0}
+.lesson ol{margin:6px 0 0;padding-left:22px}
+.lesson li{margin:3px 0}
+.lesson a{color:var(--blue);font-weight:600}
+:root[data-theme=dark] .lesson a{color:#9db0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lesson a{color:#9db0ff}}
+.mx{display:inline-flex;vertical-align:middle;margin:2px 3px;padding:2px 6px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:6px}
+.mg{display:inline-grid;gap:0 12px;text-align:center;font-variant-numeric:tabular-nums}
+.score{font-size:clamp(48px,9vw,88px);font-weight:700;line-height:1;color:var(--blue)}
+:root[data-theme=dark] .score{color:#9db0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .score{color:#9db0ff}}
+.lag{border:2px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.hw{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.hw .ans{background:var(--panel);border-radius:10px;padding:10px 12px;margin-top:8px}
+.hw label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-size:15px}
+.hw input{width:22px;height:22px;accent-color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.note{font-size:13px;color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:24px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.lvh{display:flex;align-items:center;gap:10px;margin:22px 0 4px;font-size:15px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.lvh .pill,.pill{font-size:12px;text-transform:none;letter-spacing:0;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--soft);font-weight:600}
+.pill.free{border-color:var(--hit);color:var(--hit)}
+.set.locked{border-style:dashed}
+.banner{background:var(--missbg);border:2px solid var(--miss);border-radius:14px;padding:12px 16px;margin-bottom:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.banner p{margin:0;flex:1}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none;font-size:13px}
+.ladder li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+.unl{max-width:640px}
+.unl ul{padding-left:20px}
+input[type=text],input[type=url],select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+textarea{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.45}
+.field{display:grid;gap:4px;margin:10px 0}
+.field span{font-size:14px;font-weight:600}
+.vrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) 90px auto;gap:8px;align-items:center;margin:6px 0}
+@media(max-width:640px){.vrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.msg{font-weight:600;margin-top:10px}.msg.ok{color:var(--hit)}.msg.err{color:var(--miss)}
+.edbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.linkbtn{background:none;border:none;color:inherit;text-decoration:underline;padding:0;min-height:0;font-weight:600;font-size:inherit}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1 id="siteTitle">Maths practice</h1>
+  <p class="lead">Climb from Class 9 to engineering. Each test goes from easy to hard. When you get one wrong, you see the mistake, the worked answer and a short lesson with a step-by-step example that fixes it.</p>
+  <div class="topics" id="topics"></div>
+  <div class="stats">
+   <div class="stat"><b id="stBest">–</b><span>best score</span></div>
+   <div class="stat"><b id="stSk">0</b><span>skills mastered</span></div>
+   <div class="stat"><b id="stHw">0</b><span>homework done</span></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="band" id="home">
+  <div class="wrap">
+   
+   <p class="msg err" id="loadErr" hidden role="alert"></p>
+   <h2>Pick a test</h2>
+   <p class="note">Every test starts with warm-up questions, then core, then challenge. The ladders go class by class, so a student can see where they get stuck.</p>
+   <div class="sets" id="sets"></div>
+   <h2>Your skills, Class 9 to Engineering</h2>
+   <p class="note">Bars show your latest result for each skill. Tap Practise to drill one skill.</p>
+   <div id="skills"></div>
+  </div>
+ </section>
+
+ <section class="band" id="unlock" hidden>
+  <div class="wrap unl">
+   <h2>🔒 Unlock the full course</h2>
+   <p>The free levels are open to everyone. Unlocking adds:</p>
+   <ul id="engList"></ul>
+   <p><b id="priceText"></b></p>
+   <div class="row"><span id="payWrap"></span></div>
+   <p class="note" id="payNote"></p>
+   <h3 style="margin-top:24px">Already paid?</h3>
+   <p class="note">Type the unlock code you were sent after paying.</p>
+   <div class="row" style="margin-top:8px;align-items:center"><input type="text" id="codeIn" aria-label="Unlock code" style="max-width:260px" autocomplete="off"><button data-act="useCode">Unlock</button></div>
+   <p class="msg" id="codeMsg" role="status"></p>
+   <div class="row"><button class="ghost" data-act="home">Back to the free tests</button></div>
+  </div>
+ </section>
+
+ <section class="band" id="quiz" hidden>
+  <div class="wrap">
+   <div class="top"><h2 id="qTitle"></h2><button class="ghost" id="quit">Stop test</button></div>
+   <div class="prog"><i id="qProg"></i></div>
+   <div class="tag" id="qMeta"></div>
+   <div class="qtext" id="qText"></div>
+   <div class="opts" id="qOpts"></div>
+   <div id="qFb"></div>
+  </div>
+ </section>
+
+ <section class="band" id="result" hidden>
+  <div class="wrap">
+   <h2 id="rTitle">Your result</h2>
+   <div class="score" id="rScore"></div>
+   <p id="rLine"></p>
+   <div class="skills" id="rSkills"></div>
+   <h2 style="margin-top:28px" id="lagH">Where you're lagging</h2>
+   <div id="rLag"></div>
+   <div class="row"><button id="again">Try this test again</button><button class="ghost" id="toHome">Back to tests</button></div>
+  </div>
+ </section>
+
+ 
+</main>
+
+<footer class="band"><div class="wrap note"><p>Every lesson on this site is written for it.</p><p>Your progress is saved on this device only.</p></div></footer>
+
+<script>
+{
+const KEY="m1p:v2",TOK="m1p:token";
+const ls=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>{const parts=String(s).split(/(M\{[^}]*\})/);return parts.map(p=>{const m=p.match(/^M\{([^}]*)\}$/);if(!m)return esc(p);const rows=m[1].split(";").map(r=>r.split(","));return `<span class="mx"><span class="mg" style="grid-template-columns:repeat(${rows[0].length},auto)">${rows.flat().map(x=>`<span>${esc(x.trim()).replace(/-/g,"−")}</span>`).join("")}</span></span>`}).join("")};
+const $=id=>document.getElementById(id);
+const STAGE=["","warm-up","core","challenge"];
+let D=null;
+function load(c){
+ const lvls=c.levels.map(l=>({id:l.id,name:l.name,free:!!l.free}));
+ const li=id=>lvls.findIndex(l=>l.id===id);
+ const d={full:!!c.full,levels:lvls,li,settings:c.settings||{},skills:[],questions:[],homework:[]};
+ c.pages.forEach(p=>{
+  d.skills.push({id:p.id,lvl:p.level,name:p.name,count:p.question_count||p.questions.length,lessons:(p.lessons||[])});
+  p.questions.forEach(q=>d.questions.push({s:p.id,d:q.difficulty,q:q.question,o:[q.correct,...q.wrong],a:0,why:q.worked_answer,m:{1:[q.wrong_explain[0].mistake,q.wrong_explain[0].lesson-1],2:[q.wrong_explain[1].mistake,q.wrong_explain[1].lesson-1],3:[q.wrong_explain[2].mistake,q.wrong_explain[2].lesson-1]}}));
+  (p.homework||[]).forEach((h,i)=>d.homework.push({s:p.id,q:h.question,a:h.answer,key:p.id+":"+i}));
+ });
+ d.order=Object.fromEntries(d.skills.map((s,i)=>[s.id,i]));
+ D=d;
+}
+async function fetchContent(){
+ const tok=ls(TOK);const r=await fetch("/api/content",{cache:"no-store",headers:tok?{authorization:"Bearer "+tok}:{}});
+ if(!r.ok)throw new Error("status "+r.status);
+ const c=await r.json();if(tok&&!c.full)lsSet(TOK,null);
+ load(c);
+}
+const sk=id=>D.skills.find(s=>s.id===id);
+const lvl=id=>D.levels.find(l=>l.id===id)||{name:id,free:true};
+const isLocked=lvIds=>!D.full&&lvIds.some(id=>!lvl(id).free);
+const sortQs=qs=>qs.slice().sort((a,b)=>D.li(sk(a.s).lvl)-D.li(sk(b.s).lvl)||a.d-b.d||D.order[a.s]-D.order[b.s]);
+const vidOk=u=>/^https:\/\/[^\s"<>]+$/i.test(u||"");
+const lessonHtml=L=>`<div class="lesson"><div class="lh">📘 Lesson: ${fmt(L.title)}</div><p>${fmt(L.explain)}</p>${L.example?`<p><b>Example:</b> ${fmt(L.example)}</p>`:""}<ol>${(L.steps||[]).map(x=>`<li>${fmt(x)}</li>`).join("")}</ol>${vidOk(L.my_video_url)?`<p><a href="${esc(L.my_video_url)}" target="_blank" rel="noopener">▶ Watch the video for this lesson</a></p>`:""}</div>`;
+function sets(){
+ const out=D.levels.map(l=>({id:"L:"+l.id,name:l.name+" test",lv:[l.id]}));
+ const free=D.levels.filter(l=>l.free).map(l=>l.id);
+ if(free.length>1)out.push({id:"free",name:`Free ladder: ${lvl(free[0]).name} → ${lvl(free[free.length-1]).name}`,lv:free});
+ if(D.levels.length>free.length&&D.levels.length>1)out.push({id:"full",name:`Full ladder: ${D.levels[0].name} → ${D.levels[D.levels.length-1].name}`,lv:D.levels.map(l=>l.id)});
+ return out.map(s=>{const ss=D.skills.filter(k=>s.lv.includes(k.lvl)&&k.count);const n=ss.reduce((a,k)=>a+k.count,0);return Object.assign(s,{n,desc:`${n} questions across ${ss.length} skill${ss.length===1?"":"s"}, easy to hard.`})}).filter(s=>s.n);
+}
+let st={runs:[],hw:{},last:{}};
+{const s=ls(KEY);if(s){st.runs=s.runs||[];st.last=s.last||{};st.hw=s.hw||{}}}
+const save=()=>lsSet(KEY,st);
+const show=v=>{for(const s of["home","unlock","quiz","result"])$(s).hidden=s!==v;window.scrollTo(0,0)};
+function stats(){
+ const best=st.runs.length?Math.max(...st.runs.map(r=>Math.round(100*r.score/r.total))):null;
+ $("stBest").textContent=best===null?"–":best+"%";
+ $("stSk").textContent=D.skills.filter(s=>st.last[s.id]===1).length+"/"+D.skills.length;
+ $("stHw").textContent=D.homework.filter(h=>st.hw[h.key]).length+"/"+D.homework.length;
+}
+function home(){
+ const title=D.settings.site_title||"Maths practice";document.title=title;$("siteTitle").textContent=title;
+ $("topics").innerHTML=D.levels.map(l=>`<span class="chip${l.free||D.full?" on":""}">${esc(l.name)} · ${l.free?"free":D.full?"unlocked ✓":"🔒 paid"}</span>`).join("");
+ $("sets").innerHTML=sets().map(s=>{const lock=isLocked(s.lv);return `<div class="set${lock?" locked":""}"><h3>${lock?"🔒 ":""}${esc(s.name)}</h3><p>${esc(s.desc)}</p>${s.lv.length>1?`<ul class="ladder">${s.lv.map(id=>`<li>${esc(lvl(id).name)}</li>`).join("")}</ul>`:""}<button data-set="${esc(s.id)}">${lock?"Unlock to start":"Start"}</button></div>`}).join("");
+ $("skills").innerHTML=D.levels.map(l=>{const ss=D.skills.filter(s=>s.lvl===l.id);if(!ss.length)return"";const lock=isLocked([l.id]);
+  return `<div class="lvh">${esc(l.name)} <span class="pill${l.free?" free":""}">${l.free?"free":lock?"🔒 paid":"unlocked"}</span></div><div class="skills">`+ss.map(s=>{const v=st.last[s.id];const w=v==null?0:Math.round(v*100);return `<div class="sk"><div><b>${esc(s.name)}</b> <span class="tag">${s.count} questions${v==null?" · not tried":" · "+w+"%"}</span></div>${s.count?`<button class="ghost" data-skill="${esc(s.id)}">${lock?"🔒 Unlock":"Practise"}</button>`:""}<div class="bar"><i class="${v!=null&&v<1?"low":""}" style="width:${w}%"></i></div></div>`}).join("")+"</div>"}).join("");
+ stats();show("home");
+}
+function showUnlock(){
+ const paid=D.skills.filter(s=>!lvl(s.lvl).free);
+ $("engList").innerHTML=paid.map(s=>`<li>${esc(s.name)} <span class="tag">(${s.count} questions)</span></li>`).join("");
+ $("priceText").textContent=D.settings.price_text||"";
+ const link=String(D.settings.payment_link||"");
+ if(/^https:\/\//i.test(link)){$("payWrap").innerHTML=`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Unlock full course</a>`;$("payNote").textContent="Payment opens on a separate page. After paying you get an unlock code to type below."}
+ else{$("payWrap").innerHTML=`<button disabled style="opacity:.6">Unlock full course</button>`;$("payNote").textContent="Payments open soon."}
+ $("codeIn").value="";$("codeMsg").textContent="";show("unlock");
+}
+let run=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(kind,id){
+ let qs,name,lvs;
+ if(kind==="skill"){const S=sk(id);if(!S)return home();name=S.name;lvs=[S.lvl];qs=D.questions.filter(q=>q.s===id)}
+ else{const S=sets().find(s=>s.id===id);if(!S)return home();name=S.name;lvs=S.lv;qs=D.questions.filter(q=>S.lv.includes(sk(q.s).lvl))}
+ if(isLocked(lvs))return showUnlock();
+ if(!qs.length)return home();
+ run={kind,id,name,qs:sortQs(qs),i:0,ans:[]};$("qTitle").textContent=name;show("quiz");ask();
+}
+function ask(){
+ const q=run.qs[run.i];const order=shuffle([0,1,2,3]);run.order=order;const S=sk(q.s);
+ $("qProg").style.width=(100*run.i/run.qs.length)+"%";
+ $("qMeta").textContent=`Question ${run.i+1} of ${run.qs.length} · ${lvl(S.lvl).name} · ${S.name} · ${STAGE[q.d]}`;
+ $("qText").innerHTML=fmt(q.q);
+ $("qOpts").innerHTML=order.map((o,k)=>`<button class="opt" data-k="${k}">${fmt(q.o[o])}</button>`).join("");
+ $("qFb").innerHTML="";
+}
+function pick(k){
+ const q=run.qs[run.i];const o=run.order[k];const ok=o===q.a;
+ run.ans.push({q,ok,o});
+ document.querySelectorAll("#qOpts .opt").forEach((b,j)=>{b.disabled=true;const oj=run.order[j];if(oj===q.a)b.classList.add("right");else if(j===k)b.classList.add("wrong")});
+ const S=sk(q.s);let h;
+ if(ok)h=`<div class="fb good"><div class="head">Correct ✓</div><p>${fmt(q.why)}</p></div>`;
+ else{const m=q.m[String(o)];h=`<div class="fb bad"><div class="head">Not quite: here's where it went wrong</div><p><b>Your mistake:</b> ${fmt(m[0])}</p><p><b>Worked answer:</b> ${fmt(q.why)}</p>${S.lessons[m[1]]?lessonHtml(S.lessons[m[1]]):""}</div>`}
+ const last=run.i===run.qs.length-1;
+ $("qFb").innerHTML=h+`<div class="row"><button id="next">${last?"See my result":"Next question"}</button></div>`;
+ $("next").focus();
+}
+function finish(){
+ const per={};for(const a of run.ans){const p=per[a.q.s]||(per[a.q.s]={r:0,t:0,miss:[]});p.t++;if(a.ok)p.r++;else p.miss.push(a)}
+ const score=run.ans.filter(a=>a.ok).length,total=run.ans.length;
+ for(const[s,p]of Object.entries(per))st.last[s]=p.r/p.t;
+ const d=new Date();st.runs.push({d:`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`,set:run.id,score,total});if(st.runs.length>200)st.runs=st.runs.slice(-200);save();
+ $("rTitle").textContent=run.name+": your result";
+ $("rScore").textContent=`${score}/${total}`;
+ const weak=Object.entries(per).filter(([,p])=>p.r<p.t);
+ const firstWeak=weak.length?lvl(sk(weak[0][0]).lvl).name:null;
+ $("rLine").textContent=weak.length?`You're solid on ${Object.keys(per).length-weak.length} of ${Object.keys(per).length} skills. Your first gap is at ${firstWeak}: fix the skills below, then try again.`:"Every skill correct. Move up to the next level.";
+ $("rSkills").innerHTML=Object.entries(per).map(([s,p])=>`<div class="sk"><div><b>${esc(sk(s).name)}</b> <span class="tag">${esc(lvl(sk(s).lvl).name)}</span></div><span class="tag">${p.r}/${p.t}</span><div class="bar"><i class="${p.r<p.t?"low":""}" style="width:${100*p.r/p.t}%"></i></div></div>`).join("");
+ $("lagH").hidden=!weak.length;
+ $("rLag").innerHTML=weak.map(([s,p])=>{const S=sk(s);const les=[...new Set(p.miss.map(a=>a.q.m[String(a.o)][1]))].filter(c=>S.lessons[c]).sort((a,b)=>a-b);const hws=D.homework.filter(h=>h.s===s);
+  return `<div class="lag"><h3>${esc(S.name)} <span class="tag">${esc(lvl(S.lvl).name)}</span></h3><p class="note">Read these lessons first:</p>${les.map(c=>lessonHtml(S.lessons[c])).join("")}
+  ${hws.map(h=>`<div class="hw"><b>Homework:</b> ${fmt(h.q)}<div class="row" style="margin-top:8px"><button class="ghost" data-ans="${esc(h.key)}">Show answer</button><label><input type="checkbox" data-hw="${esc(h.key)}" ${st.hw[h.key]?"checked":""}> Done</label></div><div class="ans" data-ansbox="${esc(h.key)}" hidden>${fmt(h.a)}</div></div>`).join("")}</div>`}).join("");
+ show("result");
+}
+async function useCode(){
+ const code=$("codeIn").value.trim();const msg=$("codeMsg");
+ if(!code){msg.className="msg err";msg.textContent="Type your code first.";return}
+ msg.className="msg";msg.textContent="Checking…";
+ try{const r=await fetch("/api/unlock",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code})});const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.token){msg.className="msg err";msg.textContent=j.error||"That code doesn't match.";return}
+  lsSet(TOK,j.token);await fetchContent();
+  if(D.full){msg.className="msg ok";msg.textContent="Unlocked ✓ The full course is open on this device.";setTimeout(home,900)}else{msg.className="msg err";msg.textContent="That code doesn't work any more."}
+ }catch(e){msg.className="msg err";msg.textContent="Couldn't reach the site. Check your internet and try again."}
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ const act=t.dataset.act;
+ if(t.dataset.set)start("set",t.dataset.set);
+ else if(t.dataset.skill)start("skill",t.dataset.skill);
+ else if(t.dataset.k!=null&&!t.disabled)pick(+t.dataset.k);
+ else if(t.id==="next"){run.i++;run.i<run.qs.length?ask():finish()}
+ else if(t.id==="quit"||t.id==="toHome"||act==="home")home();
+ else if(t.id==="again")start(run.kind,run.id);
+ else if(t.dataset.ans!=null){const a=document.querySelector(`[data-ansbox="${CSS.escape(t.dataset.ans)}"]`);a.hidden=!a.hidden;t.textContent=a.hidden?"Show answer":"Hide answer"}
+ else if(act==="useCode")useCode();
+});
+document.addEventListener("change",e=>{const c=e.target;if(c.dataset&&c.dataset.hw!=null){st.hw[c.dataset.hw]=c.checked;save();stats()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="codeIn")useCode()});
+fetchContent().then(home).catch(()=>{$("loadErr").hidden=false;$("loadErr").textContent="The lessons couldn't load. Check your internet and refresh the page."});
+}
+</script>
+</body>
+</html>

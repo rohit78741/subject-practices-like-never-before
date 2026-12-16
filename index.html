@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Maths practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1330);--ink:light-dark(#141a33,#eef1ff);--soft:light-dark(#5b6280,#aab2d6);--blue:#2747d0;--band:light-dark(#2747d0,#16245e);--panel:light-dark(#f1f4ff,#151d45);--line:light-dark(#d6ddf7,#2a3570);--hit:light-dark(#1d6b3a,#7ee0a1);--miss:#ff5a3c;--missbg:light-dark(#fff0ec,#3a1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--band);color:#fff}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:700}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{max-width:62ch;color:#dfe5ff}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;font-size:14px;color:#dfe5ff}
+.chip.on{background:#fff;color:#2747d0;font-weight:600;border-color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.stat b{display:block;font-size:clamp(26px,4vw,38px);line-height:1}
+.stat span{font-size:14px;color:#dfe5ff}
+button,.btn{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--blue);background:var(--blue);color:#fff;padding:10px 18px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--miss);outline-offset:2px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:16px 0 28px}
+.set{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.set p{color:var(--soft);font-size:15px;flex:1}
+.skills{display:grid;gap:10px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.bar{grid-column:1/-1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+.bar i.low{background:var(--miss)}
+.tag{font-size:13px;color:var(--soft)}
+.sk button{min-height:36px;padding:4px 12px;font-size:14px}
+#quiz .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.prog{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.qtext{font-size:clamp(19px,2.6vw,24px);line-height:1.5;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{background:var(--panel);color:var(--ink);border:2px solid var(--line);justify-content:flex-start;text-align:left;font-weight:400;min-height:60px;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--hit);box-shadow:inset 0 0 0 2px var(--hit)}
+.opt.wrong{border-color:var(--miss);background:var(--missbg)}
+.fb{margin-top:18px;border-radius:16px;padding:18px;border:2px solid var(--line)}
+.fb.bad{border-color:var(--miss);background:var(--missbg)}
+.fb .head{font-weight:700;font-size:18px;margin-bottom:6px}
+.fb.good .head{color:var(--hit)}.fb.bad .head{color:var(--miss)}
+:root[data-theme=dark] .mx{display:inline-flex;vertical-align:middle;margin:2px 3px;padding:2px 6px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:6px}
+.mg{display:inline-grid;gap:0 12px;text-align:center;font-variant-numeric:tabular-nums}
+.score{font-size:clamp(48px,9vw,88px);font-weight:700;line-height:1;color:var(--blue)}
+:root[data-theme=dark] .score{color:#9db0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .score{color:#9db0ff}}
+.lag{border:2px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.hw{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.hw .ans{background:var(--panel);border-radius:10px;padding:10px 12px;margin-top:8px}
+.hw label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-size:15px}
+.hw input{width:22px;height:22px;accent-color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.note{font-size:13px;color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:24px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.lvh{display:flex;align-items:center;gap:10px;margin:22px 0 4px;font-size:15px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.lvh .pill,.pill{font-size:12px;text-transform:none;letter-spacing:0;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--soft);font-weight:600}
+.pill.free{border-color:var(--hit);color:var(--hit)}
+.set.locked{border-style:dashed}
+.banner{background:var(--missbg);border:2px solid var(--miss);border-radius:14px;padding:12px 16px;margin-bottom:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.banner p{margin:0;flex:1}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none;font-size:13px}
+.ladder li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+.unl{max-width:640px}
+.unl ul{padding-left:20px}
+input[type=text],input[type=url],select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+textarea{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.45}
+.field{display:grid;gap:4px;margin:10px 0}
+.field span{font-size:14px;font-weight:600}
+.lrow{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--bg)}
+.lrow .lhd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+.lrow textarea{min-height:90px;font-family:inherit;font-size:15px}
+.msg{font-weight:600;margin-top:10px}.msg.ok{color:var(--hit)}.msg.err{color:var(--miss)}
+.edbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.linkbtn{background:none;border:none;color:inherit;text-decoration:underline;padding:0;min-height:0;font-weight:600;font-size:inherit}
+
+header{background:#1b1f33}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tabs button{background:transparent;color:var(--ink);border-color:var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+code{font-size:15px;font-weight:700;letter-spacing:.04em}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hd a{color:#dfe5ff}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap hd"><div><h1 style="font-size:clamp(26px,4vw,36px)">Admin</h1><p class="lead" style="margin:0">Only you see this. Changes you save here go live for every student, usually within a minute.</p></div><div class="row" style="margin:0"><a href="/" target="_blank" rel="noopener">Open student site ↗</a><button class="ghost" id="logout" hidden style="color:#fff;border-color:rgba(255,255,255,.4)">Log out</button></div></div></header>
+<main>
+ <section class="band" id="login" hidden>
+  <div class="wrap" style="max-width:420px">
+   <h2>Log in</h2>
+   <form id="loginForm">
+    <label class="field"><span>Admin password</span><input type="password" id="pw" autocomplete="current-password" required></label>
+    <div class="row"><button type="submit">Log in</button></div>
+   </form>
+   <p class="msg err" id="loginMsg" role="status"></p>
+  </div>
+ </section>
+ <section class="band" id="panel" hidden>
+  <div class="wrap">
+   <div class="tabs" role="tablist">
+    <button role="tab" data-tab="pages" aria-selected="true">Pages</button>
+    <button role="tab" data-tab="settings" aria-selected="false">Settings and prices</button>
+    <button role="tab" data-tab="codes" aria-selected="false">Unlock codes</button>
+    <button role="tab" data-tab="backup" aria-selected="false">Backup</button>
+   </div>
+   <p class="note" id="savedAt"></p>
+   <div id="tab-pages">
+    <p class="note">Each page is one skill. Lessons are numbered 1, 2, 3… from the top. In each question, "lesson" says which lesson fixes that mistake. Difficulty: 1 easy, 2 medium, 3 hard. M{1,2;3,4} draws a matrix.</p>
+    <div class="field"><span>Page to edit</span><select id="edSel"></select></div>
+    <div class="edbox" id="edForm"></div>
+   </div>
+   <div id="tab-settings" hidden>
+    <div class="edbox">
+     <label class="field"><span>Site title</span><input type="text" id="sTitle"></label>
+     <label class="field"><span>Payment link (your Topmate page, starts with https://)</span><input type="url" id="sPay" placeholder="https://topmate.io/…"></label>
+     <label class="field"><span>Price text shown on the unlock page</span><input type="text" id="sPrice" placeholder="One-time fee: ₹…"></label>
+     <h3 style="margin-top:16px">Levels</h3>
+     <p class="note">Rename a level or choose whether it is free. Paid levels need an unlock code.</p>
+     <table><thead><tr><th>Level name</th><th>Free?</th></tr></thead><tbody id="lvRows"></tbody></table>
+     <div class="row"><button data-act="saveSettings">Save settings</button></div>
+    </div>
+   </div>
+   <div id="tab-codes" hidden>
+    <div class="edbox">
+     <p>When a student pays you on Topmate, make a code for them here and send it to them. Each code unlocks the paid levels on the student's device. Remove a code to switch it off.</p>
+     <div class="row" style="align-items:center"><input type="text" id="codeNote" placeholder="Student's name or order number" style="max-width:320px" maxlength="80"><button data-act="addCode">Make a code</button></div>
+     <p class="msg ok" id="newCode" role="status"></p>
+     <table><thead><tr><th>Code</th><th>For</th><th>Made</th><th></th></tr></thead><tbody id="codeRows"></tbody></table>
+    </div>
+   </div>
+   <div id="tab-backup" hidden>
+    <div class="edbox">
+     <div class="row"><button data-act="download">Download a backup (content.json)</button><label class="btn" style="background:transparent;color:var(--ink);border-color:var(--line)">Load a content.json and publish it<input type="file" id="edFile" accept=".json,application/json" hidden></label><button class="ghost" data-act="undo" id="undoBtn">Undo my last save</button></div>
+     <p class="note">Download a backup now and then and keep it in your Google Drive.</p>
+    </div>
+   </div>
+   <p class="msg" id="edMsg" role="status"></p>
+  </div>
+ </section>
+</main>
+<script type="module">
+import {problems} from "./validate.js";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+let E=null;
+function msg(t,ok){$("edMsg").textContent=t;$("edMsg").className="msg "+(ok?"ok":"err")}
+async function api(path,opts={}){
+ const r=await fetch(path,Object.assign({credentials:"same-origin",headers:{"content-type":"application/json"}},opts));
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401){showLogin();throw new Error("login")}
+ if(!r.ok){const e=new Error(j.error||("Error "+r.status));e.problems=j.problems;throw e}
+ return j;
+}
+function showLogin(){$("panel").hidden=true;$("logout").hidden=true;$("login").hidden=false;$("pw").focus()}
+async function showPanel(){
+ const j=await api("/api/admin/content");E=j.content;setSaved(j.saved_at);
+ $("login").hidden=true;$("panel").hidden=false;$("logout").hidden=false;fillSel("__first");fillSettings();loadCodes();
+}
+const setSaved=at=>{$("savedAt").textContent=at?"Last saved "+new Date(at).toLocaleString():"Showing the starting content. Nothing saved yet."};
+async function publish(next,okText){
+ const P=problems(next);if(P.length){msg("Not saved. "+P.slice(0,4).join(" ")+(P.length>4?` (+${P.length-4} more)`:""),false);return false}
+ msg("Saving…",true);
+ try{const j=await api("/api/admin/content",{method:"PUT",body:JSON.stringify({content:next})});E=next;setSaved(j.saved_at);msg(okText,true);return true}
+ catch(e){if(e.message!=="login")msg("Not saved. "+e.message+(e.problems?" "+e.problems.slice(0,3).join(" "):""),false);return false}
+}
+/* pages */
+function fillSel(val){
+ if(val==="__first")val=E.pages[0]?E.pages[0].id:"__new";
+ $("edSel").innerHTML=E.levels.map(l=>`<optgroup label="${esc(l.name)}">`+E.pages.filter(p=>p.level===l.id).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")+"</optgroup>").join("")+`<option value="__new">+ Add a new page</option>`;
+ $("edSel").value=val;renderForm(val);
+}
+function lRow(L,i){return `<div class="lrow"><div class="lhd"><span>Lesson ${i+1}</span><button class="ghost" data-act="delLes" aria-label="Remove lesson ${i+1}">✕</button></div>
+ <label class="field"><span>Title</span><input type="text" class="lt" value="${esc(L.title||"")}"></label>
+ <label class="field"><span>Explanation</span><textarea class="le">${esc(L.explain||"")}</textarea></label>
+ <label class="field"><span>Example question</span><input type="text" class="lx" value="${esc(L.example||"")}"></label>
+ <label class="field"><span>Worked steps (one step per line)</span><textarea class="ls">${esc((L.steps||[]).join("\n"))}</textarea></label>
+ <label class="field"><span>Your own video link (optional, starts with https://)</span><input type="url" class="lv" placeholder="Leave empty if you have no video" value="${esc(L.my_video_url||"")}"></label></div>`}
+const renumber=()=>document.querySelectorAll("#lRows .lrow").forEach((r,i)=>{r.querySelector(".lhd span").textContent="Lesson "+(i+1);r.querySelector("[data-act=delLes]").setAttribute("aria-label","Remove lesson "+(i+1))});
+function renderForm(id){
+ const f=$("edForm");
+ const p=id==="__new"?{id:"",level:E.levels[0].id,name:"",lessons:[{title:"",explain:"",example:"",steps:[],my_video_url:""}],questions:[{difficulty:1,question:"",correct:"",wrong:["","",""],wrong_explain:[{mistake:"",lesson:1},{mistake:"",lesson:1},{mistake:"",lesson:1}],worked_answer:""}],homework:[{question:"",answer:""}]}:E.pages.find(x=>x.id===id);
+ f.dataset.page=id;
+ f.innerHTML=`<h3>${id==="__new"?"New page":esc(p.name)}</h3>
+  <label class="field"><span>Short id (letters and numbers, no spaces)</span><input type="text" id="pId" value="${esc(p.id)}" ${id==="__new"?"":"readonly"}></label>
+  <label class="field"><span>Skill name</span><input type="text" id="pName" value="${esc(p.name)}"></label>
+  <label class="field"><span>Level</span><select id="pLvl">${E.levels.map(l=>`<option value="${esc(l.id)}"${l.id===p.level?" selected":""}>${esc(l.name)}</option>`).join("")}</select></label>
+  <div class="field"><span>Lessons (shown when a student gets an answer wrong)</span><div id="lRows">${(p.lessons||[]).map(lRow).join("")}</div><div><button class="ghost" data-act="addLes">+ Add lesson</button></div></div>
+  <label class="field"><span>Questions and homework</span><textarea id="pQ" spellcheck="false">${esc(JSON.stringify({questions:p.questions,homework:p.homework||[]},null,1))}</textarea></label>
+  <p class="note">Copy a question block and change the words. Keep the quotes and commas.</p>
+  <div class="row"><button data-act="savePage">Save and publish page</button>${id==="__new"?"":`<button class="ghost" data-act="delPage">Delete page</button>`}</div>`;
+}
+async function savePage(){
+ const id=$("edForm").dataset.page,next=clone(E);
+ const lessons=[...document.querySelectorAll("#lRows .lrow")].map(r=>({title:r.querySelector(".lt").value.trim(),explain:r.querySelector(".le").value.trim(),example:r.querySelector(".lx").value.trim(),steps:r.querySelector(".ls").value.split("\n").map(x=>x.trim()).filter(Boolean),my_video_url:r.querySelector(".lv").value.trim()}));
+ let qh;try{qh=JSON.parse($("pQ").value)}catch(e){return msg("Not saved. The questions box has a typing error: "+String(e.message).slice(0,80),false)}
+ const page={id:$("pId").value.trim(),level:$("pLvl").value,name:$("pName").value.trim(),lessons,questions:qh.questions||[],homework:qh.homework||[]};
+ if(id==="__new")next.pages.push(page);else next.pages[next.pages.findIndex(p=>p.id===id)]=page;
+ if(await publish(next,"Saved. Students see it within about a minute."))fillSel(page.id);
+}
+/* settings */
+function fillSettings(){const s=E.settings||{};$("sTitle").value=s.site_title||"";$("sPay").value=s.payment_link||"";$("sPrice").value=s.price_text||"";
+ $("lvRows").innerHTML=E.levels.map((l,i)=>`<tr><td><input type="text" data-lvname="${i}" value="${esc(l.name)}" aria-label="Level name"></td><td><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" data-lvfree="${i}" ${l.free?"checked":""} style="width:22px;height:22px"> free</label></td></tr>`).join("")}
+async function saveSettings(){const next=clone(E);next.settings=Object.assign({},next.settings,{site_title:$("sTitle").value.trim()||"Maths practice",payment_link:$("sPay").value.trim(),price_text:$("sPrice").value.trim()});
+ next.levels.forEach((l,i)=>{l.name=document.querySelector(`[data-lvname="${i}"]`).value.trim()||l.name;l.free=document.querySelector(`[data-lvfree="${i}"]`).checked});
+ if(await publish(next,"Settings saved and live."))fillSettings()}
+/* codes */
+function drawCodes(codes){const rows=Object.entries(codes).sort((a,b)=>b[1].created.localeCompare(a[1].created));
+ $("codeRows").innerHTML=rows.length?rows.map(([id,c])=>`<tr><td><code>${esc(c.code)}</code></td><td>${esc(c.note||"")}</td><td class="tag">${esc(new Date(c.created).toLocaleDateString())}</td><td><button class="ghost" data-rmcode="${esc(id)}">Remove</button></td></tr>`).join(""):`<tr><td colspan="4" class="note">No codes yet.</td></tr>`}
+async function loadCodes(){try{drawCodes((await api("/api/admin/codes")).codes)}catch(e){}}
+/* events */
+document.addEventListener("click",async e=>{
+ const t=e.target.closest("button");if(!t)return;const act=t.dataset.act;
+ if(t.dataset.tab){document.querySelectorAll("[data-tab]").forEach(b=>{b.setAttribute("aria-selected",b===t);$("tab-"+b.dataset.tab).hidden=b!==t});msg("",true)}
+ else if(act==="addLes")$("lRows").insertAdjacentHTML("beforeend",lRow({},document.querySelectorAll("#lRows .lrow").length));
+ else if(act==="delLes"){t.closest(".lrow").remove();renumber()}
+ else if(act==="savePage")savePage();
+ else if(act==="delPage"){const id=$("edForm").dataset.page;if(confirm("Delete this page and its questions for every student?")){const next=clone(E);next.pages=next.pages.filter(p=>p.id!==id);if(await publish(next,"Page deleted."))fillSel("__first")}}
+ else if(act==="saveSettings")saveSettings();
+ else if(act==="addCode"){try{const j=await api("/api/admin/codes",{method:"POST",body:JSON.stringify({action:"add",note:$("codeNote").value.trim()})});$("newCode").textContent=`New code: ${j.code}. Send it to the student.`;$("codeNote").value="";drawCodes(j.codes)}catch(er){if(er.message!=="login")msg(er.message,false)}}
+ else if(t.dataset.rmcode){if(confirm("Switch this code off? The student loses access.")){try{drawCodes((await api("/api/admin/codes",{method:"POST",body:JSON.stringify({action:"remove",id:t.dataset.rmcode})})).codes)}catch(er){}}}
+ else if(act==="download"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(E,null,1)],{type:"application/json"}));a.download="content-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();msg("Backup downloaded.",true)}
+ else if(act==="undo"){if(confirm("Go back to how it was before your last save?")){try{const j=await api("/api/admin/content",{method:"PUT",body:JSON.stringify({undo:true})});E=j.content;fillSel("__first");fillSettings();msg("Undone. The previous version is live again.",true)}catch(er){if(er.message!=="login")msg(er.message,false)}}}
+ else if(t.id==="logout"){await fetch("/api/admin/logout",{method:"POST",headers:{"content-type":"application/json"},body:"{}"});showLogin()}
+});
+document.addEventListener("change",e=>{const c=e.target;
+ if(c.id==="edSel")renderForm(c.value);
+ else if(c.id==="edFile"&&c.files[0]){c.files[0].text().then(async txt=>{let j;try{j=JSON.parse(txt)}catch(er){return msg("That file isn't valid JSON.",false)}
+  if(confirm("Publish this file for every student? It replaces the current content.")&&await publish(j,"File published."))fillSel("__first"),fillSettings();c.value=""})}
+});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginMsg").textContent="";
+ try{const r=await fetch("/api/admin/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({password:$("pw").value})});const j=await r.json().catch(()=>({}));
+  if(!r.ok){$("loginMsg").textContent=j.error||"Couldn't log in.";return}$("pw").value="";await showPanel()}catch(er){$("loginMsg").textContent="Couldn't reach the site."}});
+fetch("/api/admin/me",{credentials:"same-origin"}).then(async r=>{if(r.ok)return showPanel();const j=await r.json().catch(()=>({}));showLogin();if(r.status===503)$("loginMsg").textContent=j.error})
+ .catch(()=>{showLogin();$("loginMsg").textContent="Couldn't reach the site."});
+</script>
+</body>
+</html>
