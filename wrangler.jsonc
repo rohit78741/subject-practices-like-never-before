@@ -1,0 +1,17 @@
+{
+  // Must match the name of your Worker in the Cloudflare dashboard.
+  "name": "subject-practices-like-never-before",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    // Your storage "practies of subjects".
+    { "binding": "CONTENT", "id": "618dfc75906448ac940dfbd96bc00633" }
+  ],
+  // Free Workers AI for the admin AI helper.
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true }
+}

@@ -1,49 +1,25 @@
-# Maths practice site: how to put it live (free)
+# Maths practice site
 
-Two parts, one website:
-- **Student site:** `https://YOUR-PROJECT.pages.dev/` — tests, a written lesson with a worked example for every wrong answer, homework. Class 9 to 12 free, Engineering needs a code.
-- **Admin site (only you):** `https://YOUR-PROJECT.pages.dev/admin/` — log in with your password to edit pages, lessons, questions, prices, free/paid levels and unlock codes. A save goes live for every student within about a minute.
+Free maths practice from Class 9 to Engineering: tests that go from easy to hard, a written lesson with a worked example for every wrong answer, and homework. Class 9 to 12 are free; Engineering needs an unlock code.
 
-Everything runs on free plans: GitHub keeps the files, Cloudflare Pages hosts the site, Cloudflare KV stores your edits and codes.
+- **Student site:** https://subject-practices-like-never-before.madugularohit891.workers.dev/
+- **Admin site (only you):** the same address with `/admin/` at the end. Log in with your admin password.
 
-## Accounts to open (in this order)
-1. **Gmail for the course** (optional, keeps business mail separate).
-2. **GitHub** — github.com, free plan.
-3. **Cloudflare** — dash.cloudflare.com, free plan.
-4. **Topmate** — for taking payments.
+## How it runs (all free)
+- GitHub keeps the files. Every change you commit here makes Cloudflare rebuild the site by itself.
+- Cloudflare Workers hosts it (`wrangler.jsonc` and `worker.js` set this up).
+- Your edits and unlock codes are kept in the Cloudflare storage "practies of subjects".
+- Your two secrets, `ADMIN_PASSWORD` and `SESSION_SECRET`, are in Cloudflare → the Worker → Settings → Variables and Secrets, type **Secret** (so they stay when the site rebuilds).
 
-## Steps
-1. **GitHub:** New repository → name it `maths-practice` → Private is fine → Create.
-   Then "uploading an existing file" → drag in the folders `functions`, `lib`, `public` and the file `README.md` from this folder → Commit changes.
-2. **Cloudflare, storage:** Storage & Databases → KV → Create → name it `maths-content`.
-3. **Cloudflare, site:** Workers & Pages → Create → Pages → Connect to Git → pick `maths-practice`.
-   - Framework preset: None
-   - Build command: leave empty
-   - Build output directory: `public`
-   - Save and Deploy.
-4. **Connect the storage:** open the project → Settings → Bindings → Add → KV namespace. Variable name: `CONTENT`. Namespace: `maths-content`. Save.
-5. **Your password:** Settings → Variables and Secrets → Add:
-   - `ADMIN_PASSWORD` — your admin password, at least 12 characters. Tap Encrypt. Save.
-   - `SESSION_SECRET` — at least 32 random letters and numbers (you never need to remember it). Tap Encrypt. Save.
-6. **Redeploy:** Deployments → on the latest one, ⋯ → Retry deployment. (Bindings and secrets only work after a new deploy.)
-7. **Check:** open `/admin/`, log in, go to Settings and prices, paste your Topmate link and price, Save. Make a test code under Unlock codes and try it on your phone on the student site.
-8. When you're happy, share the student link.
+## Admin site
+- **Pages:** edit lessons, questions and homework, or add a page. Save makes it live within about a minute.
+- **AI helper:** type a change in plain words ("add 2 hard questions to Determinants"), press Ask, read the preview, then Save or Discard. Nothing changes until you press Save.
+  - It is a smaller free AI, not Claude, so it can make mistakes, including in maths. Check every answer before you save.
+  - About 20 asks a day on Cloudflare's free allowance; the count starts again at 5:30 AM India time.
+  - It can only change questions, lessons, homework and settings, never the code, your password or your codes.
+- **Undo my last save** brings back the version before your last save.
+- **Unlock codes:** when a student pays on Topmate, type their name, make a code and send it to them. Remove a code to switch it off.
+- **Backup:** download one now and then and keep it in Google Drive.
 
-## Selling
-When a student pays on Topmate: Admin → Unlock codes → type their name → Make a code → send them the code. To switch a code off, tap Remove.
-A student could share their code with a friend. If you see that, remove the code and make a new one.
-
-## Changing the site's look or adding features
-Edit the files in `public/` on GitHub. Cloudflare redeploys by itself after each commit.
-
-## Backups
-Admin → Backup → Download a backup now and then and keep it in Google Drive. "Undo my last save" goes back one save.
-
-## Lessons and your own videos
-
-The site links to no outside videos. Every wrong answer opens a short written lesson with a worked, step-by-step example.
-
-If you record your own video later, open the admin site, pick the page, and paste the link into **Your own video link** on that lesson. Students then see a "Watch the video for this lesson" link under it. Leave the box empty and nothing shows.
-
-Only link videos you made yourself, or ones you have permission to share.
-
+## Your own videos
+Paste a link to a video you made into "Your own video link" on a lesson. Students then see a "Watch the video for this lesson" link. Only link videos you made yourself or have permission to share.
